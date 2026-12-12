@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portafolio Digital | Estadística</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
+
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Biblioteca de iconos Lucide -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <!-- Biblioteca de gráficos estadísticos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer>
+    </script>
+    <!-- JavaScript -->
+
+    <script src="js/main.js" defer></script>
+
+    <script src="js/tareas.js" defer></script>
+
+    <script src="js/estadisticas.js" defer></script>
+    <script src="js/laboratorio.js" defer></script>
+
+</head>
+
+<body>
+    <!-- Sistema de partículas -->
+    <canvas id="particulas" aria-hidden="true"></canvas>
+
+    <!-- Fondo decorativo -->
+    <div class="fondo" aria-hidden="true">
+        <div class="luz luz-1"></div>
+        <div class="luz luz-2"></div>
+        <div class="luz luz-3"></div>
+    </div>
+
+    <!-- Barra de navegación -->
+    <header class="navbar">
+
+        <a href="#inicio" class="logo">
+            <span>Σ</span> STAT<span>FOLIO</span>
+        </a>
+
+        <nav>
+
+            <a href="#inicio">Inicio</a>
+
+            <a href="#perfil">Mi perfil</a>
+
+            <a href="#evidencias">Evidencias</a>
+
+            <a href="#estadisticas">Estadísticas</a>
+
+            <a href="#recursos">Recursos</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Portada principal -->
+        <section class="hero" id="inicio">
+
+            <div class="hero-contenido">
+
+                <div class="etiqueta">
+                    <span class="indicador"></span>
+                    PORTAFOLIO ACADÉMICO
+                </div>
+
+                <h1>
+                    Explorando el
+                    <br>
+                    mundo de la
+                    <br>
+                    <span class="degradado">Estadística</span>
+                </h1>
+
+                <p>
+                    Un espacio digital donde los datos cobran
+                    sentido a través del análisis, la interpretación
+                    y la aplicación de los conocimientos adquiridos
+                    durante mi formación académica.
+                </p>
+
+                <div class="botones">
+
+                    <a href="#evidencias" class="btn-principal">
+                        Explorar evidencias
+                    </a>
+
+                    <a href="#perfil" class="btn-secundario">
+                        Sobre mí
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Elemento estadístico flotante -->
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="tarjeta-grafico">
+
+                    <div class="grafico-titulo">
+                        <span>Distribución de datos</span>
+                        <span class="simbolo">Σ</span>
+                    </div>
+
+                    <div class="grafico">
+
+                        <div class="barra" style="--altura: 20%"></div>
+                        <div class="barra" style="--altura: 40%"></div>
+                        <div class="barra" style="--altura: 65%"></div>
+                        <div class="barra" style="--altura: 90%"></div>
+                        <div class="barra" style="--altura: 100%"></div>
+                        <div class="barra" style="--altura: 90%"></div>
+                        <div class="barra" style="--altura: 65%"></div>
+                        <div class="barra" style="--altura: 40%"></div>
+                        <div class="barra" style="--altura: 20%"></div>
+
+                    </div>
+
+                    <div class="grafico-footer">
+                        Análisis estadístico
+                    </div>
+
+                </div>
+
+                <div class="flotante formula-1">
+                    μ
+                </div>
+
+                <div class="flotante formula-2">
+                    σ²
+                </div>
+
+                <div class="flotante formula-3">
+                    %
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Secciones que desarrollaremos posteriormente -->
+
+        <!-- =======================================
+     PERFIL DEL ESTUDIANTE
+======================================== -->
+
+        <section id="perfil" class="seccion perfil">
+
+            <!-- Encabezado de sección -->
+
+            <div class="encabezado-seccion">
+
+                <div class="etiqueta">
+                    <span class="indicador"></span>
+                    PRESENTACIÓN PERSONAL
+                </div>
+
+                <h2>
+                    Conoce mi
+                    <span class="degradado">perfil</span>
+                </h2>
+
+                <p>
+                    Mi formación académica y mi perspectiva
+                    sobre la Estadística Aplicada.
+                </p>
+
+            </div>
+
+
+            <div class="perfil-contenedor">
+
+                <!-- TARJETA PERSONAL -->
+
+                <article class="perfil-personal cristal">
+
+                    <div class="foto-contenedor">
+
+                        <div class="anillo-neon"></div>
+
+                        <img src="assets/img/perfil.jpeg" alt="Marlon Steven Almache Chiquito" class="foto-perfil"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="perfil-identidad">
+
+                        <h3>
+                            Marlon Steven
+                            <br>
+                            <span class="degradado">
+                                Almache Chiquito
+                            </span>
+                        </h3>
+
+                        <div class="rol-estudiante">
+
+                            <i data-lucide="graduation-cap"></i>
+
+                            Estudiante universitario
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="separador"></div>
+
+
+                    <div class="perfil-biografia">
+
+                        <h4>
+                            <i data-lucide="user-round"></i>
+                            Sobre mí
+                        </h4>
+
+                        <p>
+                            Soy estudiante de cuarto semestre de la
+                            carrera de Pedagogía de las Ciencias
+                            Experimentales Informática en la
+                            Universidad Central del Ecuador.
+                        </p>
+
+                        <p>
+                            Me interesa comprender cómo la tecnología
+                            y el análisis de datos pueden contribuir
+                            al aprendizaje. A través de la Estadística
+                            Aplicada busco desarrollar habilidades
+                            para interpretar información, identificar
+                            patrones y fundamentar decisiones en el
+                            ámbito educativo.
+                        </p>
+
+                        <p>
+                            En este portafolio presento las actividades,
+                            experiencias y reflexiones que forman parte
+                            de mi proceso de aprendizaje durante el
+                            periodo académico 2026-2027.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- INFORMACIÓN ACADÉMICA -->
+
+                <article class="perfil-academico cristal">
+
+                    <div class="titulo-academico">
+
+                        <div class="icono-principal">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Información académica</h3>
+
+                            <p>Universidad Central del Ecuador</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="datos-academicos">
+
+                        <!-- Universidad -->
+
+                        <div class="dato ancho-completo">
+
+                            <div class="dato-icono">
+                                <i data-lucide="landmark"></i>
+                            </div>
+
+                            <div>
+                                <span>Universidad</span>
+                                <h4>Universidad Central del Ecuador</h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Facultad -->
+
+                        <div class="dato ancho-completo">
+
+                            <div class="dato-icono">
+                                <i data-lucide="building-2"></i>
+                            </div>
+
+                            <div>
+                                <span>Facultad</span>
+
+                                <h4>
+                                    Facultad de Filosofía, Letras
+                                    y Ciencias de la Educación
+                                </h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Carrera -->
+
+                        <div class="dato ancho-completo">
+
+                            <div class="dato-icono">
+                                <i data-lucide="monitor"></i>
+                            </div>
+
+                            <div>
+                                <span>Carrera</span>
+
+                                <h4>
+                                    Pedagogía de las Ciencias
+                                    Experimentales Informática
+                                </h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Asignatura -->
+
+                        <div class="dato ancho-completo">
+
+                            <div class="dato-icono">
+                                <i data-lucide="chart-no-axes-combined"></i>
+                            </div>
+
+                            <div>
+                                <span>Asignatura</span>
+                                <h4>Estadística Aplicada</h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Docente -->
+
+                        <div class="dato ancho-completo">
+
+                            <div class="dato-icono">
+                                <i data-lucide="presentation"></i>
+                            </div>
+
+                            <div>
+                                <span>Docente</span>
+                                <h4>Diego Tipan</h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Semestre -->
+
+                        <div class="dato">
+
+                            <div class="dato-icono">
+                                <i data-lucide="book-open"></i>
+                            </div>
+
+                            <div>
+                                <span>Semestre</span>
+                                <h4>Cuarto</h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Paralelo -->
+
+                        <div class="dato">
+
+                            <div class="dato-icono">
+                                <i data-lucide="users"></i>
+                            </div>
+
+                            <div>
+                                <span>Paralelo</span>
+                                <h4>A</h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Periodo académico -->
+
+                        <div class="dato">
+
+                            <div class="dato-icono">
+                                <i data-lucide="calendar-days"></i>
+                            </div>
+
+                            <div>
+                                <span>Periodo académico</span>
+                                <h4>2026-2027</h4>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Número de lista -->
+
+                        <div class="dato">
+
+                            <div class="dato-icono">
+                                <i data-lucide="hash"></i>
+                            </div>
+
+                            <div>
+                                <span>N.º de lista</span>
+                                <h4>02</h4>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Acceso a evidencias -->
+
+                    <a href="#evidencias" class="btn-principal boton-perfil">
+
+                        <i data-lucide="folder-open"></i>
+
+                        Explorar mis evidencias
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =======================================
+     CENTRO DE EVIDENCIAS
+======================================== -->
+
+        <section id="evidencias" class="seccion evidencias">
+
+            <!-- Encabezado -->
+
+            <div class="encabezado-seccion">
+
+                <div class="etiqueta">
+
+                    <span class="indicador"></span>
+
+                    CENTRO DE APRENDIZAJE
+
+                </div>
+
+                <h2>
+
+                    Evidencias
+                    <span class="degradado">
+                        académicas
+                    </span>
+
+                </h2>
+
+                <p>
+                    Explora las actividades, prácticas y experiencias
+                    desarrolladas durante las cuatro unidades de
+                    Estadística Aplicada.
+                </p>
+
+            </div>
+
+
+            <!-- Panel de herramientas -->
+            <!-- ======================================
+     ESTADO DE SINCRONIZACIÓN
+======================================= -->
+
+            <div class="panel-sincronizacion">
+
+                <div id="estadoConexion" class="estado-conexion cargando" role="status" aria-live="polite">
+
+                    <span class="punto-conexion"></span>
+
+                    <span id="textoConexion">
+                        Sincronizando evidencias...
+                    </span>
+
+                </div>
+
+
+                <button id="actualizarEvidencias" class="btn-actualizar" type="button">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    Actualizar
+
+                </button>
+
+            </div>
+            <div class="panel-herramientas cristal">
+
+                <!-- Buscador -->
+
+                <label class="buscador">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="search" id="buscarEvidencia" placeholder="Buscar una actividad..."
+                        aria-label="Buscar evidencia">
+
+                </label>
+
+
+                <!-- Selector de unidades -->
+
+                <label class="selector-unidad">
+
+                    <i data-lucide="layers"></i>
+
+                    <select id="filtroUnidad" aria-label="Filtrar por unidad">
+
+                        <option value="todas">
+                            Todas las unidades
+                        </option>
+
+                        <option value="1">
+                            Unidad 1
+                        </option>
+
+                        <option value="2">
+                            Unidad 2
+                        </option>
+
+                        <option value="3">
+                            Unidad 3
+                        </option>
+
+                        <option value="4">
+                            Unidad 4
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <!-- Contador general -->
+
+                <div class="contador-general">
+
+                    <i data-lucide="files"></i>
+
+                    <strong id="totalEvidencias">
+                        0
+                    </strong>
+
+                    <span id="textoTotalEvidencias">Evidencias</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Tarjetas generadas automáticamente -->
+
+            <div id="contenedorCategorias" class="grid-categorias">
+            </div>
+
+
+            <!-- Resultados de la categoría seleccionada -->
+
+            <div id="resultadosEvidencias" class="resultados-evidencias" hidden>
+
+                <div class="resultados-encabezado">
+
+                    <h3 id="tituloCategoria"></h3>
+
+                    <button id="cerrarCategoria" class="cerrar-pdf" type="button" aria-label="Cerrar categoría">
+
+                        <i data-lucide="x"></i>
+
+                    </button>
+
+                </div>
+
+                <div id="listaEvidencias"></div>
+
+                <div id="reflexionCategoria" class="reflexion-categoria" hidden>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- =======================================
+     DASHBOARD ESTADÍSTICO
+======================================== -->
+
+        <section id="estadisticas" class="seccion dashboard">
+
+            <div class="encabezado-seccion">
+
+                <div class="etiqueta">
+
+                    <span class="indicador"></span>
+
+                    ANÁLISIS DE DATOS
+
+                </div>
+
+                <h2>
+
+                    Mi panorama
+                    <span class="degradado">
+                        estadístico
+                    </span>
+
+                </h2>
+
+                <p>
+                    Representación e interpretación de las
+                    evidencias de aprendizaje desarrolladas
+                    durante el periodo académico.
+                </p>
+
+            </div>
+
+
+            <!-- Indicadores generales -->
+
+            <div class="indicadores-grid">
+
+                <article class="indicador-card cristal">
+
+                    <i data-lucide="files"></i>
+
+                    <strong id="statTotal">0</strong>
+
+                    <span>Evidencias registradas</span>
+
+                </article>
+
+
+                <article class="indicador-card cristal">
+
+                    <i data-lucide="folder-open"></i>
+
+                    <strong id="statCategorias">0</strong>
+
+                    <span>Categorías activas</span>
+
+                </article>
+
+
+                <article class="indicador-card cristal">
+
+                    <i data-lucide="layers"></i>
+
+                    <strong id="statUnidades">0</strong>
+
+                    <span>Unidades con evidencias</span>
+
+                </article>
+
+
+                <article class="indicador-card cristal">
+
+                    <i data-lucide="trending-up"></i>
+
+                    <strong id="statPromedio">0</strong>
+
+                    <span>Promedio por unidad</span>
+
+                </article>
+
+            </div>
+
+
+            <!-- Gráficos -->
+
+            <div class="graficos-grid">
+
+                <article class="grafico-card cristal">
+
+                    <h3>Evidencias por categoría</h3>
+
+                    <p>Frecuencia absoluta</p>
+
+                    <div class="espacio-grafico">
+
+                        <canvas id="graficoCategorias"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <article class="grafico-card cristal">
+
+                    <h3>Distribución por unidad</h3>
+
+                    <p>Frecuencia porcentual</p>
+
+                    <div class="espacio-grafico">
+
+                        <canvas id="graficoUnidades"></canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- Evolución temporal -->
+
+            <article class="grafico-card cristal">
+
+                <h3>Evolución de evidencias</h3>
+
+                <p>Frecuencia acumulada por fecha</p>
+
+                <div class="espacio-grafico">
+
+                    <canvas id="graficoEvolucion"></canvas>
+
+                </div>
+
+            </article>
+
+
+            <!-- Interpretación automática -->
+
+            <article class="interpretacion-card cristal">
+
+                <div class="titulo-interpretacion">
+
+                    <i data-lucide="brain"></i>
+
+                    <h3>Interpretación estadística</h3>
+
+                </div>
+
+                <p id="interpretacionEstadistica">
+
+                    Esperando información para realizar
+                    el análisis estadístico.
+
+                </p>
+
+            </article>
+
+        </section>
+        <section id="recursos" class="seccion">
+            <h2>Recursos interactivos</h2>
+        </section>
+
+    </main>
+    <!-- ========================================
+     VISUALIZADOR DE EVIDENCIAS PDF
+========================================= -->
+
+    <dialog id="modalPDF" class="modal-pdf" aria-labelledby="pdfTitulo">
+
+        <div class="modal-contenido">
+
+            <!-- Encabezado -->
+
+            <div class="modal-encabezado">
+
+                <div class="modal-identidad">
+
+                    <div class="modal-icono">
+                        <i data-lucide="file-text"></i>
+                    </div>
+
+                    <div>
+
+                        <span id="pdfCategoria">
+                            Evidencia académica
+                        </span>
+
+                        <h3 id="pdfTitulo">
+                            Visualizador de documentos
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <button id="cerrarPDF" class="cerrar-pdf" type="button" aria-label="Cerrar documento">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Descripción -->
+
+            <p id="pdfDescripcion" class="pdf-descripcion">
+            </p>
+
+
+            <!-- Visualizador del documento -->
+
+            <div class="pdf-contenedor">
+
+                <iframe id="visorPDF" title="Vista previa de la evidencia" allowfullscreen>
+                </iframe>
+
+            </div>
+
+
+            <!-- Botones inferiores -->
+
+            <div class="modal-footer">
+
+                <span class="pdf-informacion">
+
+                    <i data-lucide="file-check"></i>
+
+                    Documento PDF
+
+                </span>
+
+                <a id="enlaceDrive" class="btn-principal boton-drive" target="_blank" rel="noopener noreferrer">
+
+                    <i data-lucide="external-link"></i>
+
+                    Abrir en Google Drive
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+</body>
+
+</html>
