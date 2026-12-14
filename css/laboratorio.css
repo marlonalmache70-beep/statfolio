@@ -1,0 +1,2022 @@
+/* =========================================
+   STATFOLIO - LABORATORIO INTERACTIVO
+========================================= */
+
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+.laboratorio {
+
+    padding-top: 90px;
+
+    padding-bottom: 120px;
+
+}
+
+
+/* =========================================
+   2. MENÚ DE HERRAMIENTAS
+========================================= */
+
+.laboratorio-menu {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+
+}
+
+.herramienta-btn {
+
+    --color-lab: #A78BFA;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 23px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 20px;
+
+    color: var(--blanco);
+
+    font-family: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(20px);
+
+    transition: 0.35s ease;
+
+}
+
+.herramienta-btn:nth-child(2) {
+
+    --color-lab: #818CF8;
+
+}
+
+.herramienta-btn:nth-child(3) {
+
+    --color-lab: #22D3EE;
+
+}
+
+.herramienta-btn:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--color-lab);
+
+}
+
+.herramienta-btn.activa {
+
+    background: linear-gradient(135deg,
+            rgba(139, 92, 246, 0.22),
+            rgba(139, 92, 246, 0.05));
+
+    border-color: var(--color-lab);
+
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.12);
+
+}
+
+.herramienta-btn:focus-visible {
+
+    outline: 3px solid var(--lavanda);
+
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================
+   3. ICONOS DE HERRAMIENTAS
+========================================= */
+
+.herramienta-icono {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 58px;
+
+    height: 58px;
+
+    flex-shrink: 0;
+
+    border-radius: 16px;
+
+    color: var(--color-lab);
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition: 0.35s;
+
+}
+
+.herramienta-icono svg {
+
+    width: 28px;
+
+    height: 28px;
+
+    stroke-width: 1.7;
+
+}
+
+.herramienta-btn.activa .herramienta-icono {
+
+    background: var(--color-lab);
+
+    color: #100D20;
+
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.30);
+
+}
+
+.herramienta-texto {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+.herramienta-texto strong {
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+}
+
+.herramienta-texto span {
+
+    font-size: 14px;
+
+    color: var(--texto);
+
+}
+
+
+/* =========================================
+   4. PANEL DE TRABAJO
+========================================= */
+
+.panel-laboratorio {
+
+    padding: 38px;
+
+    animation: mostrarLaboratorio 0.4s ease;
+
+}
+
+.panel-laboratorio[hidden] {
+
+    display: none;
+
+}
+
+.lab-titulo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+
+}
+
+.lab-titulo svg {
+
+    width: 34px;
+
+    height: 34px;
+
+    flex-shrink: 0;
+
+    color: var(--lavanda);
+
+    filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.4));
+
+}
+
+.lab-titulo h3 {
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+}
+
+.lab-descripcion {
+
+    font-size: 17px;
+
+    color: var(--texto);
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =========================================
+   5. ENTRADA DE DATOS
+========================================= */
+
+.lab-entrada {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.lab-entrada label {
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    color: var(--lavanda);
+
+}
+
+.lab-entrada textarea {
+
+    width: 100%;
+
+    min-height: 125px;
+
+    padding: 20px;
+
+    background: rgba(5, 5, 15, 0.55);
+
+    border: 1px solid rgba(196, 181, 253, 0.18);
+
+    border-radius: 16px;
+
+    outline: none;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+
+    transition: 0.3s;
+
+}
+
+.lab-entrada textarea:focus {
+
+    border-color: var(--morado);
+
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.15);
+
+}
+
+.lab-entrada textarea::placeholder {
+
+    color: #89899F;
+
+}
+
+.lab-ayuda {
+
+    color: var(--texto);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   6. POBLACIÓN Y MUESTRA
+========================================= */
+
+.tipo-datos {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    margin: 25px 0;
+
+}
+
+.tipo-datos label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+}
+
+.tipo-datos input {
+
+    width: 18px;
+
+    height: 18px;
+
+    accent-color: var(--morado);
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   7. BOTONES
+========================================= */
+
+.lab-botones {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+}
+
+.lab-botones button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: white;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+}
+
+.lab-botones .btn-principal {
+
+    border: none;
+
+}
+
+.lab-botones svg {
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+.lab-error {
+
+    color: #FCA5A5;
+
+    margin-top: 16px;
+
+    font-size: 15px;
+
+}
+
+.lab-error:empty {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   8. ANIMACIONES
+========================================= */
+
+@keyframes mostrarLaboratorio {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   9. DISEÑO PARA CELULARES
+========================================= */
+
+@media (max-width: 900px) {
+
+    .laboratorio-menu {
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+
+    }
+
+    .herramienta-btn {
+
+        padding: 18px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .laboratorio {
+
+        width: 92%;
+
+        padding-top: 60px;
+
+    }
+
+    .panel-laboratorio {
+
+        padding: 22px 18px;
+
+    }
+
+    .lab-titulo h3 {
+
+        font-size: 22px;
+
+    }
+
+    .lab-descripcion {
+
+        font-size: 16px;
+
+    }
+
+    .lab-botones {
+
+        flex-direction: column;
+
+    }
+
+    .lab-botones button {
+
+        width: 100%;
+
+    }
+
+    .lab-entrada textarea {
+
+        font-size: 16px;
+
+    }
+
+    .herramienta-icono {
+
+        width: 48px;
+
+        height: 48px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .panel-laboratorio {
+
+        animation: none;
+
+    }
+
+}
+
+/* =========================================
+   10. RESULTADOS DE LA CALCULADORA
+========================================= */
+
+.resultados-calculadora {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 35px;
+
+}
+
+.resultados-calculadora:empty {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   11. TARJETAS DE RESULTADOS
+========================================= */
+
+.resultado-lab {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 13px;
+
+    padding: 25px 15px;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.055),
+            rgba(255, 255, 255, 0.015));
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(18px);
+
+    transition: 0.3s ease;
+
+    animation: aparecerResultado 0.45s ease backwards;
+
+}
+
+
+/* Iluminación de fondo */
+
+.resultado-lab::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: var(--color-resultado);
+
+    top: -85px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    filter: blur(45px);
+
+    opacity: 0.18;
+
+    pointer-events: none;
+
+}
+
+.resultado-lab:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--color-resultado);
+
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.10);
+
+}
+
+
+/* =========================================
+   12. ICONOS Y VALORES
+========================================= */
+
+.resultado-icono {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    color: var(--color-resultado);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+}
+
+.resultado-icono svg {
+
+    width: 24px;
+
+    height: 24px;
+
+    stroke-width: 1.8;
+
+}
+
+.resultado-lab strong {
+
+    font-size: clamp(24px, 2.5vw, 34px);
+
+    color: var(--color-resultado);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+    max-width: 100%;
+
+}
+
+.resultado-lab span {
+
+    font-size: 15px;
+
+    color: #C4C4D8;
+
+    line-height: 1.4;
+
+}
+
+
+/* =========================================
+   13. ANIMACIÓN DE RESULTADOS
+========================================= */
+
+@keyframes aparecerResultado {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px) scale(0.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   14. RESULTADOS RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .resultados-calculadora {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .resultados-calculadora {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .resultado-lab {
+
+        padding: 20px 10px;
+
+    }
+
+    .resultado-lab strong {
+
+        font-size: 25px;
+
+    }
+
+    .resultado-lab span {
+
+        font-size: 14px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resultado-lab {
+
+        animation: none;
+
+    }
+
+}
+
+/* =========================================
+   15. PROCEDIMIENTO MATEMÁTICO
+========================================= */
+
+.procedimiento-calculadora {
+
+    margin-top: 30px;
+
+}
+
+.procedimiento-general {
+
+    border: 1px solid rgba(139, 92, 246, 0.25);
+
+    background: rgba(139, 92, 246, 0.045);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   16. BOTÓN DESPLEGABLE
+========================================= */
+
+.btn-procedimiento {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    list-style: none;
+
+    cursor: pointer;
+
+    color: var(--lavanda);
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    transition: 0.3s;
+
+}
+
+.btn-procedimiento::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.btn-procedimiento span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.btn-procedimiento svg {
+
+    width: 23px;
+
+    height: 23px;
+
+    flex-shrink: 0;
+
+    transition: 0.35s;
+
+}
+
+.btn-procedimiento:hover {
+
+    background: rgba(139, 92, 246, 0.12);
+
+}
+
+.procedimiento-general[open] .btn-procedimiento>svg {
+
+    transform: rotate(180deg);
+
+}
+
+.procedimiento-general[open] .btn-procedimiento {
+
+    border-bottom: 1px solid rgba(139, 92, 246, 0.20);
+
+}
+
+
+/* =========================================
+   17. CONTENIDO DEL PROCEDIMIENTO
+========================================= */
+
+.contenido-procedimiento {
+
+    padding: 30px;
+
+    animation: mostrarLaboratorio 0.4s ease;
+
+}
+
+.intro-procedimiento {
+
+    margin-bottom: 30px;
+
+}
+
+.intro-procedimiento h3 {
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+
+    color: var(--blanco);
+
+}
+
+.intro-procedimiento p {
+
+    color: var(--texto);
+
+    margin-bottom: 8px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   18. PASOS MATEMÁTICOS
+========================================= */
+
+.paso-matematico {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 18px;
+
+    transition: 0.3s;
+
+}
+
+.paso-matematico:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.paso-matematico:hover {
+
+    border-color: rgba(168, 85, 247, 0.35);
+
+    background: rgba(139, 92, 246, 0.06);
+
+}
+
+.numero-paso {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(135deg,
+            #7C3AED,
+            #A855F7);
+
+    border-radius: 15px;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: white;
+
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+
+}
+
+.contenido-paso {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.contenido-paso h4 {
+
+    color: var(--blanco);
+
+    font-size: 20px;
+
+    margin-bottom: 10px;
+
+}
+
+.contenido-paso p {
+
+    color: #B9B9CF;
+
+    line-height: 1.7;
+
+    font-size: 16px;
+
+}
+
+.contenido-paso strong {
+
+    display: block;
+
+    color: #67E8F9;
+
+    font-size: 19px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   19. FÓRMULAS MATEMÁTICAS
+========================================= */
+
+.formula-lab {
+
+    padding: 20px;
+
+    margin: 18px 0;
+
+    background: rgba(5, 5, 15, 0.60);
+
+    border: 1px solid rgba(139, 92, 246, 0.15);
+
+    border-left: 3px solid #A855F7;
+
+    border-radius: 12px;
+
+    color: #DDD6FE;
+
+    font-family: "Cambria Math", Georgia, serif;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+    max-height: 300px;
+
+    overflow-y: auto;
+
+}
+
+
+/* =========================================
+   20. PROCEDIMIENTOS RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .btn-procedimiento {
+
+        padding: 18px 14px;
+
+        font-size: 15px;
+
+    }
+
+    .contenido-procedimiento {
+
+        padding: 15px;
+
+    }
+
+    .paso-matematico {
+
+        flex-direction: column;
+
+        padding: 18px;
+
+        gap: 15px;
+
+    }
+
+    .contenido-paso {
+
+        width: 100%;
+
+    }
+
+    .numero-paso {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 15px;
+
+    }
+
+    .formula-lab {
+
+        font-size: 17px;
+
+        padding: 15px;
+
+    }
+
+    .contenido-paso h4 {
+
+        font-size: 18px;
+
+    }
+
+    .contenido-paso strong {
+
+        font-size: 17px;
+
+    }
+
+}
+
+/* =========================================
+   21. TABLA DE FRECUENCIAS
+========================================= */
+
+.botones-frecuencia {
+
+    margin-top: 25px;
+
+}
+
+#resultadoFrecuencias {
+
+    margin-top: 35px;
+
+    animation: mostrarLaboratorio 0.45s ease;
+
+}
+
+#resultadoFrecuencias[hidden] {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   22. ENCABEZADO DE RESULTADOS
+========================================= */
+
+.frecuencia-encabezado {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.frecuencia-encabezado h4,
+.frecuencia-grafico h4,
+.interpretacion-frecuencia h4 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 21px;
+
+    font-weight: 600;
+
+    color: var(--blanco);
+
+}
+
+.frecuencia-encabezado svg,
+.frecuencia-grafico svg,
+.interpretacion-frecuencia svg {
+
+    width: 25px;
+
+    height: 25px;
+
+    flex-shrink: 0;
+
+    color: var(--lavanda);
+
+}
+
+#totalDatosFrecuencia {
+
+    padding: 10px 17px;
+
+    border-radius: 30px;
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border: 1px solid rgba(139, 92, 246, 0.25);
+
+    color: var(--lavanda);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   23. CONTENEDOR DE LA TABLA
+========================================= */
+
+.tabla-contenedor {
+
+    width: 100%;
+
+    overflow: auto;
+
+    max-height: 550px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(139, 92, 246, 0.20);
+
+    background: rgba(5, 5, 15, 0.35);
+
+}
+
+.tabla-frecuencias {
+
+    width: 100%;
+
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   24. ENCABEZADOS DE LA TABLA
+========================================= */
+
+.tabla-frecuencias thead {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(135deg,
+            #38216A,
+            #251946);
+
+}
+
+.tabla-frecuencias th {
+
+    padding: 20px 15px;
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: #E9D5FF;
+
+}
+
+.tabla-frecuencias th small {
+
+    display: block;
+
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    color: #C4B5FD;
+
+    margin-top: 6px;
+
+}
+
+
+/* =========================================
+   25. FILAS Y COLUMNAS
+========================================= */
+
+.tabla-frecuencias td {
+
+    padding: 18px 15px;
+
+    font-size: 16px;
+
+    color: #E1DEEF;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.tabla-frecuencias tbody tr {
+
+    transition: 0.25s ease;
+
+}
+
+.tabla-frecuencias tbody tr:nth-child(even) {
+
+    background: rgba(255, 255, 255, 0.025);
+
+}
+
+.tabla-frecuencias tbody tr:hover {
+
+    background: rgba(139, 92, 246, 0.15);
+
+}
+
+.tabla-frecuencias tbody td:first-child {
+
+    color: #C4B5FD;
+
+    font-weight: 600;
+
+}
+
+.tabla-frecuencias tbody td:last-child {
+
+    color: #67E8F9;
+
+    font-weight: 600;
+
+}
+
+.tabla-frecuencias tbody td:nth-child(2) {
+
+    color: #D8B4FE;
+
+}
+
+
+/* =========================================
+   26. FILA DE TOTALES
+========================================= */
+
+.tabla-frecuencias tfoot {
+
+    background: rgba(139, 92, 246, 0.16);
+
+}
+
+.tabla-frecuencias tfoot td {
+
+    color: #E9D5FF;
+
+    font-weight: 700;
+
+    border-top: 1px solid rgba(168, 85, 247, 0.35);
+
+}
+
+
+/* =========================================
+   27. GRÁFICO DE FRECUENCIAS
+========================================= */
+
+.frecuencia-grafico {
+
+    margin-top: 30px;
+
+    padding: 28px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+}
+
+.canvas-frecuencia {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 350px;
+
+    margin-top: 25px;
+
+}
+
+
+/* =========================================
+   28. INTERPRETACIÓN
+========================================= */
+
+.interpretacion-frecuencia {
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: linear-gradient(135deg,
+            rgba(139, 92, 246, 0.12),
+            rgba(34, 211, 238, 0.035));
+
+    border: 1px solid rgba(168, 85, 247, 0.23);
+
+    border-radius: 18px;
+
+}
+
+.interpretacion-frecuencia p {
+
+    color: #D1CBE7;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-top: 15px;
+
+}
+
+
+/* =========================================
+   29. DISEÑO PARA CELULARES
+========================================= */
+
+@media (max-width: 650px) {
+
+    .frecuencia-encabezado h4,
+    .frecuencia-grafico h4,
+    .interpretacion-frecuencia h4 {
+
+        font-size: 18px;
+
+    }
+
+    .frecuencia-grafico {
+
+        padding: 16px;
+
+    }
+
+    .canvas-frecuencia {
+
+        height: 280px;
+
+    }
+
+    .tabla-frecuencias td {
+
+        padding: 14px 12px;
+
+        font-size: 15px;
+
+    }
+
+    .interpretacion-frecuencia {
+
+        padding: 18px;
+
+    }
+
+}
+
+/* =========================================
+   30. SIMULADOR DE PROBABILIDAD
+========================================= */
+
+.simulador-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================
+   31. ESCENARIO DEL DADO
+========================================= */
+
+.zona-dado {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 350px;
+
+    padding: 30px;
+
+    background: radial-gradient(circle,
+            rgba(139, 92, 246, 0.18),
+            rgba(10, 10, 20, 0.35));
+
+    border: 1px solid rgba(139, 92, 246, 0.18);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+}
+
+.escenario-dado {
+
+    perspective: 800px;
+
+    margin-bottom: 30px;
+
+}
+
+.dado-virtual {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    grid-template-rows: repeat(3, 1fr);
+
+    place-items: center;
+
+    width: 155px;
+
+    height: 155px;
+
+    padding: 22px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(145deg,
+            #C084FC,
+            #8B5CF6,
+            #5B21B6);
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+
+        0 12px 0 #4C1D95,
+
+        0 20px 45px rgba(139, 92, 246, 0.40),
+
+        inset 0 3px 15px rgba(255, 255, 255, 0.25);
+
+    transform: rotate(-8deg);
+
+}
+
+.dado-virtual span {
+
+    grid-column: 1 / -1;
+
+    grid-row: 1 / -1;
+
+    font-size: 65px;
+
+    font-weight: 700;
+
+    color: white;
+
+}
+
+
+/* Puntos del dado */
+
+.punto-dado {
+
+    width: 23px;
+
+    height: 23px;
+
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    box-shadow:
+
+        inset 0 3px 5px rgba(0, 0, 0, 0.25),
+
+        0 0 15px rgba(255, 255, 255, 0.35);
+
+}
+
+.punto-dado.oculto {
+
+    visibility: hidden;
+
+}
+
+#ultimoLanzamiento {
+
+    margin-top: 20px;
+
+    color: var(--lavanda);
+
+    font-size: 18px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   32. ANIMACIÓN DEL LANZAMIENTO
+========================================= */
+
+.dado-virtual.lanzando {
+
+    animation: lanzarDadoLab 0.65s ease-in-out;
+
+}
+
+@keyframes lanzarDadoLab {
+
+    0% {
+
+        transform:
+            translateY(0) rotate(-8deg);
+
+    }
+
+    35% {
+
+        transform:
+            translateY(-40px) rotateX(160deg) rotateY(120deg) rotateZ(50deg);
+
+    }
+
+    70% {
+
+        transform:
+            translateY(5px) rotateX(310deg) rotateY(300deg) rotateZ(15deg);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(0) rotateX(360deg) rotateY(360deg) rotateZ(-8deg);
+
+    }
+
+}
+
+
+/* =========================================
+   33. INDICADORES DEL EXPERIMENTO
+========================================= */
+
+.indicadores-probabilidad {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+
+}
+
+.probabilidad-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 15px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 20px;
+
+    transition: 0.3s;
+
+}
+
+.probabilidad-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--morado);
+
+}
+
+.probabilidad-card svg {
+
+    width: 30px;
+
+    height: 30px;
+
+    color: var(--lavanda);
+
+}
+
+.probabilidad-card span {
+
+    display: block;
+
+    font-size: 14px;
+
+    color: var(--texto);
+
+    margin-bottom: 12px;
+
+}
+
+.probabilidad-card strong {
+
+    display: block;
+
+    font-size: 29px;
+
+    color: #C4B5FD;
+
+    overflow-wrap: anywhere;
+
+}
+
+.probabilidad-card:nth-child(2) strong {
+
+    color: #67E8F9;
+
+}
+
+.probabilidad-card:nth-child(3) strong {
+
+    color: #E879F9;
+
+}
+
+.probabilidad-card:nth-child(4) strong {
+
+    color: #34D399;
+
+}
+
+
+/* =========================================
+   34. BOTONES DE SIMULACIÓN
+========================================= */
+
+.controles-dado {
+
+    margin-top: 30px;
+
+    justify-content: center;
+
+}
+
+.controles-dado button:disabled {
+
+    opacity: 0.55;
+
+    cursor: wait;
+
+}
+
+.simulacion-btn {
+
+    min-width: 90px;
+
+}
+
+
+/* =========================================
+   35. RESULTADOS POR CARA
+========================================= */
+
+.caras-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+}
+
+.cara-resultado {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 20px 10px;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 18px;
+
+    transition: 0.3s;
+
+}
+
+.cara-resultado:hover {
+
+    border-color: var(--morado);
+
+    transform: translateY(-4px);
+
+}
+
+.cara-resultado.destacada {
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color: #A855F7;
+
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+
+}
+
+.simbolo-dado {
+
+    font-size: 48px;
+
+    color: var(--lavanda);
+
+    line-height: 1;
+
+}
+
+.cara-resultado strong {
+
+    font-size: 23px;
+
+    color: white;
+
+}
+
+.cara-resultado small {
+
+    font-size: 14px;
+
+    color: var(--texto);
+
+}
+
+.porcentaje-cara {
+
+    color: #67E8F9;
+
+    font-weight: 600;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================
+   36. SIMULADOR RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .simulador-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .caras-grid {
+
+        grid-template-columns: repeat(3, 1fr);
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .zona-dado {
+
+        min-height: 290px;
+
+    }
+
+    .dado-virtual {
+
+        width: 130px;
+
+        height: 130px;
+
+        padding: 18px;
+
+    }
+
+    .punto-dado {
+
+        width: 19px;
+
+        height: 19px;
+
+    }
+
+    .probabilidad-card strong {
+
+        font-size: 24px;
+
+    }
+
+    .indicadores-probabilidad {
+
+        gap: 12px;
+
+    }
+
+    .caras-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .controles-dado {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 10px;
+
+    }
+
+    .controles-dado button {
+
+        min-width: 0;
+
+        padding: 14px 8px;
+
+    }
+
+    #btnLanzarDado,
+    #btnReiniciarDado {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dado-virtual.lanzando {
+
+        animation: none;
+
+    }
+
+}

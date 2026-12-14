@@ -337,3 +337,109 @@ if (
     });
 
 }
+
+/* =========================================
+   VISUALIZADOR DE DOCUMENTOS ACADÉMICOS
+========================================= */
+
+document.addEventListener("click", function (evento) {
+
+    const boton = evento.target.closest(
+        ".visualizar-documento"
+    );
+
+    if (!boton) return;
+
+    const idDocumento = boton.dataset.id;
+    const tituloDocumento = boton.dataset.titulo;
+
+    const tarjeta = boton.closest(".documento-card");
+
+    const descripcion = tarjeta
+        .querySelector("p")
+        .textContent.trim();
+
+    const categoria = tarjeta
+        .querySelector(".documento-categoria")
+        .textContent.trim();
+
+    const modal = document.getElementById("modalPDF");
+
+    const visor = document.getElementById("visorPDF");
+
+    const titulo = document.getElementById("pdfTitulo");
+
+    const categoriaPDF = document.getElementById(
+        "pdfCategoria"
+    );
+
+    const descripcionPDF = document.getElementById(
+        "pdfDescripcion"
+    );
+
+    const enlaceDrive = document.getElementById(
+        "enlaceDrive"
+    );
+
+    /* Validar los elementos */
+
+    if (
+        !modal ||
+        !visor ||
+        !titulo ||
+        !categoriaPDF ||
+        !descripcionPDF ||
+        !enlaceDrive ||
+        !idDocumento
+    ) {
+        console.error(
+            "No se pudo iniciar el visualizador."
+        );
+
+        return;
+    }
+
+    /* Construir enlace de vista previa */
+
+    const vistaPrevia =
+        `https://drive.google.com/file/d/${idDocumento}/preview`;
+
+    const enlaceOriginal = tarjeta.querySelector(
+        ".documento-acciones a"
+    ).href;
+
+    /* Actualizar información */
+
+    titulo.textContent = tituloDocumento;
+
+    categoriaPDF.textContent = categoria;
+
+    descripcionPDF.textContent = descripcion;
+
+    /* Cargar documento */
+
+    const tituloAnterior = visor.title;
+
+    visor.title = tituloDocumento;
+
+    visor.src = vistaPrevia;
+
+    enlaceDrive.href = enlaceOriginal;
+
+    /* Mostrar ventana emergente */
+
+    modal.showModal();
+
+    modal.scrollTop = 0;
+
+    /* Limpiar documento al cerrar */
+
+    modal.addEventListener("close", function () {
+
+        visor.removeAttribute("src");
+
+        visor.title = tituloAnterior;
+
+    }, { once: true });
+
+});
